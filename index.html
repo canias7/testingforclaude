@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paris weather</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --ink: #1c2b22;
+      --muted: #5c6f64;
+      --green: #1f7a45;
+      --green-soft: #e6f4eb;
+      --line: #d7e3db;
+      --warn: #8a5a12;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121a15;
+        --card: #1b2620;
+        --ink: #e8f3ec;
+        --muted: #a8c0b2;
+        --green: #6dcf93;
+        --green-soft: #1e3a2a;
+        --line: #2c3d34;
+        --warn: #e8c27a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 16px 72px;
+    }
+    header p { color: var(--muted); margin: 8px 0 0; }
+    h1 { font-size: 2.4rem; margin: 0; letter-spacing: -0.03em; }
+    .hero {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      gap: 8px;
+    }
+    .temp { font-size: 4rem; margin: 0; color: var(--green); letter-spacing: -0.04em; }
+    .pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat span { display: block; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.8rem; }
+    .note {
+      margin-top: 20px;
+      color: var(--warn);
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    footer { margin-top: 28px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+    @media (max-width: 560px) {
+      h1 { font-size: 2rem; }
+      .temp { font-size: 3.2rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Paris</h1>
+      <p>Sunday, 29 November 2026</p>
+    </header>
+    <section class="hero">
+      <span class="pill">Morning rain, then cloudy</span>
+      <p class="temp">3–9°C</p>
+      <p>High around 8–9°C, low around 2–4°C. Light southeast to southwest wind, about 5–10 km/h. Humidity often 75–90%.</p>
+    </section>
+    <div class="grid">
+      <div class="stat"><span>Morning</span><strong>Rain or drizzle</strong><br>About 80–95% chance</div>
+      <div class="stat"><span>Afternoon</span><strong>Cloudy or misty</strong><br>Showers ease later</div>
+      <div class="stat"><span>Sunrise</span><strong>08:19 CET</strong></div>
+      <div class="stat"><span>Sunset</span><strong>16:57 CET</strong></div>
+    </div>
+    <p class="note">Take an umbrella for the morning.</p>
+    <footer>Figures are a forecast summary, not a live feed. Sources: Weather Underground, Weather Atlas, Dailymet, Met Office.</footer>
+  </main>
+</body>
+</html>
