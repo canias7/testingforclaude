@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LT5 Views</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* layout: sticky header with two nav links, one view visible */
+    --bg: #f3f0e8;
+    --ink: #1c221c;
+    --muted: #5c665c;
+    --accent: #2f5d3a;
+    --line: #d4cec0;
+    --font: "Source Sans 3", "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161b16;
+      --ink: #e6ece4;
+      --muted: #a3aea3;
+      --accent: #7dba86;
+      --line: #2c352c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161b16;
+    --ink: #e6ece4;
+    --muted: #a3aea3;
+    --accent: #7dba86;
+    --line: #2c352c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.5;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 12px;
+  }
+  h1 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  nav a { color: var(--muted); font-weight: 600; text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--accent); }
+  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  main { padding: 24px 16px 48px; max-width: 36rem; }
+  section[hidden] { display: none; }
+  h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  p { margin: 0; color: var(--muted); max-width: 46ch; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LT5 Views</h1>
+  <nav>
+    <a id="link-overview" href="#overview">Overview</a>
+    <a id="link-details" href="#details">Details</a>
+  </nav>
+</header>
+<main>
+  <section id="overview">
+    <h2>Overview view</h2>
+    <p>The default view. Open #overview to land here.</p>
+  </section>
+  <section id="details" hidden>
+    <h2>Details view</h2>
+    <p>The second view. Open #details to land here.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var views = ["overview", "details"];
+
+  function current() {
+    var name = (location.hash || "#overview").slice(1);
+    return views.indexOf(name) === -1 ? "overview" : name;
+  }
+
+  function show() {
+    var name = current();
+    views.forEach(function (id) {
+      var section = document.getElementById(id);
+      var link = document.getElementById("link-" + id);
+      var on = id === name;
+      section.hidden = !on;
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
