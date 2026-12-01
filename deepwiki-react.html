@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React from DeepWiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Single column: question strip, then the answer. */
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1c1915;
+    --muted: #6b645c;
+    --line: #ddd6cb;
+    --accent: #0f6e56;
+    --accent-soft: #e4f2ec;
+    --card: #fffcf7;
+    --warn: #8a4b12;
+    --warn-bg: #f8ead8;
+    --font: "Source Sans 3", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161412;
+      --ink: #f3eee6;
+      --muted: #a39b92;
+      --line: #3a342e;
+      --accent: #6dceb4;
+      --accent-soft: #1c332c;
+      --card: #211e1b;
+      --warn: #f0c08a;
+      --warn-bg: #3a2a1a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161412;
+    --ink: #f3eee6;
+    --muted: #a39b92;
+    --line: #3a342e;
+    --accent: #6dceb4;
+    --accent-soft: #1c332c;
+    --card: #211e1b;
+    --warn: #f0c08a;
+    --warn-bg: #3a2a1a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .meta {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .q {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-weight: 600;
+  }
+  .status {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .status.error, .banner {
+    color: var(--warn);
+    background: var(--warn-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+  #answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>React from DeepWiki</h1>
+  <p class="meta">facebook/react · LT13 DeepWiki · ask_wiki_question</p>
+</header>
+<main>
+  <p class="q">What is React?</p>
+  <p id="status" class="status">Asking DeepWiki…</p>
+  <div id="answer"></div>
+</main>
+<script>
+(function () {
+  var statusEl = document.getElementById("status");
+  var answerEl = document.getElementById("answer");
+
+  function fail(msg) {
+    statusEl.textContent = msg;
+    statusEl.className = "status error";
+  }
+
+  function show(text) {
+    statusEl.hidden = true;
+    answerEl.textContent = text;
+  }
+
+  async function run() {
+    if (!window.claude || typeof window.claude.use !== "function") {
+      fail("This page can only call DeepWiki inside gofarther.dev’s page viewer. Open it there, then allow the LT13 DeepWiki connector when asked.");
+      return;
+    }
+    var mcp = await window.claude.use("mcp");
+    if (!mcp) {
+      fail("The DeepWiki connector is not available in this view. Open the page in gofarther.dev and allow LT13 DeepWiki when asked.");
+      return;
+    }
+    try {
+      var result = await mcp.callTool("lt13_deepwiki", "ask_wiki_question", {
+        repoName: "facebook/react",
+        question: "what is React?"
+      });
+      var payload = result && result.payload;
+      var text = "";
+      if (typeof payload === "string") {
+        text = payload;
+      } else if (payload && typeof payload === "object") {
+        text = payload.answer || payload.text || payload.content || "";
+        if (!text && Array.isArray(payload.content)) {
+          text = payload.content.map(function (part) {
+            return typeof part === "string" ? part : (part && part.text) || "";
+          }).join("\n");
+        }
+        if (!text) text = JSON.stringify(payload, null, 2);
+      } else {
+        text = JSON.stringify(result, null, 2);
+      }
+      show(text || "DeepWiki returned an empty answer.");
+    } catch (err) {
+      fail(err && err.message ? err.message : "DeepWiki did not answer. Allow the connector for this page and reload.");
+    }
+  }
+
+  run();
+})();
+</script>
+</body>
+</html>
