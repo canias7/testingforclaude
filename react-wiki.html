@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Wiki Answer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* one column, measure ~65ch, answer as running prose */
+  :root {
+    --bg: #f4f6f3;
+    --ink: #1c241c;
+    --muted: #5c675c;
+    --line: #d5ddd4;
+    --accent: #2f6b3a;
+    --card: #ffffff;
+    --warn: #8a3d12;
+    --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+    --font-display: "Source Serif 4", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141916;
+      --ink: #e6ece4;
+      --muted: #a3b0a4;
+      --line: #2c3830;
+      --accent: #7dba86;
+      --card: #1c2420;
+      --warn: #e8a07a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141916;
+    --ink: #e6ece4;
+    --muted: #a3b0a4;
+    --line: #2c3830;
+    --accent: #7dba86;
+    --card: #1c2420;
+    --warn: #e8a07a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  header .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 28px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  main {
+    max-width: 68ch;
+    margin: 0 auto;
+    padding: 28px 16px 64px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 20px;
+  }
+  .meta code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  #status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  #answer {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 18px 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #answer p { margin: 0 0 14px; }
+  .fallback {
+    color: var(--warn);
+  }
+  button {
+    font: inherit;
+    font-size: 15px;
+    background: var(--accent);
+    color: var(--bg);
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">LT13 DeepWiki</p>
+  <h1>React Wiki Answer</h1>
+</header>
+<main>
+  <p class="meta">Asked of <code>facebook/react</code>: what is React?</p>
+  <p id="status">Connecting to DeepWiki…</p>
+  <div id="answer"></div>
+</main>
+<script>
+(function () {
+  var statusEl = document.getElementById("status");
+  var answerEl = document.getElementById("answer");
+
+  function show(text, isError) {
+    answerEl.textContent = "";
+    var p = document.createElement("p");
+    if (isError) p.className = "fallback";
+    p.textContent = text;
+    answerEl.appendChild(p);
+  }
+
+  function textFrom(payload) {
+    if (payload == null) return "";
+    if (typeof payload === "string") return payload;
+    if (typeof payload.text === "string") return payload.text;
+    if (typeof payload.answer === "string") return payload.answer;
+    if (typeof payload.result === "string") return payload.result;
+    if (Array.isArray(payload.content)) {
+      return payload.content.map(function (part) {
+        if (typeof part === "string") return part;
+        if (part && typeof part.text === "string") return part.text;
+        return "";
+      }).filter(Boolean).join("\n\n");
+    }
+    try { return JSON.stringify(payload, null, 2); } catch (e) { return String(payload); }
+  }
+
+  async function ask() {
+    if (!window.claude || typeof window.claude.use !== "function") {
+      statusEl.textContent = "Unavailable";
+      show("This page can only call DeepWiki inside the gofarther.dev page viewer. Open it there, then allow the connector when asked.", true);
+      return;
+    }
+    var mcp = await window.claude.use("mcp");
+    if (!mcp) {
+      statusEl.textContent = "Unavailable";
+      show("The DeepWiki connector is not available in this view. Open the page in the gofarther.dev viewer and allow LT13 DeepWiki when asked.", true);
+      return;
+    }
+    statusEl.textContent = "Asking DeepWiki…";
+    try {
+      var result = await mcp.callTool("lt13-deepwiki", "ask_wiki_question", {
+        repoName: "facebook/react",
+        question: "what is React?"
+      });
+      var text = textFrom(result && result.payload != null ? result.payload : result);
+      if (!text) {
+        statusEl.textContent = "Empty answer";
+        show("DeepWiki returned no text. Try again in a moment.", true);
+        return;
+      }
+      statusEl.textContent = "Answer from DeepWiki";
+      show(text, false);
+    } catch (err) {
+      statusEl.textContent = "Call failed";
+      var msg = (err && err.message) ? err.message : String(err);
+      show("Could not get an answer from LT13 DeepWiki. Connect or reconnect that connector, allow the ask when prompted, then reload. " + msg, true);
+    }
+  }
+
+  ask();
+})();
+</script>
+</body>
+</html>
