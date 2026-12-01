@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Single column, sticky bar, ~65ch reading measure */
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --bar: #2a231c;
+    --bar-ink: #f6f1e8;
+    --accent: #6b3a2a;
+    --rule: #ddd4c6;
+    --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+    --font-display: Fraunces, Georgia, serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161311;
+      --ink: #f3eee6;
+      --muted: #b7aea2;
+      --bar: #0e0c0a;
+      --bar-ink: #f6f1e8;
+      --accent: #e0b08a;
+      --rule: #3a332c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161311;
+    --ink: #f3eee6;
+    --muted: #b7aea2;
+    --bar: #0e0c0a;
+    --bar-ink: #f6f1e8;
+    --accent: #e0b08a;
+    --rule: #3a332c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bar);
+    color: var(--bar-ink);
+    padding: 0.85rem 1.25rem;
+    padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .bar strong {
+    font-family: var(--font-display);
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    font-size: 1.15rem;
+  }
+  .bar span {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 4rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.4rem;
+  }
+  .lede {
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 520;
+    font-size: 1.35rem;
+    margin: 2rem 0 0.6rem;
+    color: var(--accent);
+  }
+  p { margin: 0 0 0.95rem; }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1.75rem 0;
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <strong>Coffee Notes</strong>
+  <span>A short field guide</span>
+</header>
+<main>
+  <h1>Thirty cups worth of notes</h1>
+  <p class="lede">Short paragraphs on how coffee is grown, roasted, brewed, and drunk. Scroll; the bar stays put.</p>
+
+  <h2>The plant</h2>
+  <p>Coffee is the seed of a cherry. Two beans sit face to face inside a fruit that ripens red, yellow, or orange, depending on the cultivar.</p>
+  <p>Coffea arabica prefers cool highlands. It is fussier than robusta, which tolerates heat and carries more caffeine and a heavier body.</p>
+  <p>A tree takes three or four years to fruit. After that it can crop for decades if it is pruned, shaded, and fed.</p>
+  <p>Shade-grown lots often share land with bananas, citrus, or native canopy. That mix keeps soil cooler and birds around.</p>
+  <p>Cherries do not ripen all at once. Pickers return to the same tree several times in a season, which is why hand-picking still matters.</p>
+  <p>Altitude is a proxy, not a virtue by itself. Higher sites ripen slower, which often concentrates sugars, but soil and weather decide the rest.</p>
+
+  <h2>After the harvest</h2>
+  <p>Washed coffee is pulped, fermented, and rinsed until the mucilage is gone. The cup tends toward clarity and a brighter acidity.</p>
+  <p>Natural process leaves the cherry intact while it dries. Fruit sugars soak into the seed, which can taste like jam, or like a compost pile if drying slips.</p>
+  <p>Honey process sits between the two: some mucilage stays on the parchment through drying. Colour names (yellow, red, black) track how much was left.</p>
+  <p>Drying is the quiet risk. Beans need to reach a stable moisture, usually around ten to twelve percent, without mould or over-ferment.</p>
+  <p>Green coffee is graded, bagged, and shipped. It can sit for months if it stays cool and dry; it is not a fresh fruit anymore.</p>
+  <p>A lot’s story is traceable only as far as the mill and the exporter allow. “Single origin” can mean a country, a region, or one farm.</p>
+
+  <h2>Roasting</h2>
+  <p>Roasting is controlled browning. Heat drives off water, then Maillard reactions and caramelisation build the flavours we call coffee.</p>
+  <p>First crack is an audible pop as steam pressure splits the bean. Many filter roasts are dropped soon after it.</p>
+  <p>Darker roasts push past second crack. Sugars burn down, acidity falls, and the roast’s own taste starts to cover the farm’s.</p>
+  <p>Colour is a poor clock. Two roasters can hit the same shade on different timelines and land in different cups.</p>
+  <p>Freshness is mostly about gases and oils. Coffee is lively for a few weeks after roast, then flattens; freezing whole beans slows that.</p>
+  <p>Grind just before brewing. Surface area is what water works on, and stale grind loses aroma in minutes, not days.</p>
+
+  <h2>Brewing</h2>
+  <p>Extraction is a balance of grind, time, temperature, and ratio. Too little and the cup is sour and thin; too much and it turns bitter and dry.</p>
+  <p>A common filter ratio is about one part coffee to sixteen parts water by weight. Scales remove the guesswork that scoops invite.</p>
+  <p>Water matters as much as beans. Very soft water under-extracts; very hard water mutes acidity and can scale a machine.</p>
+  <p>Pour-over rewards an even bed and a steady pour. Channeling, where water finds a crack, is the usual reason a careful brew still tastes off.</p>
+  <p>Immersion, as in a French press or cupping bowl, is more forgiving. Time does the work; agitation decides how much.</p>
+  <p>Espresso is the same chemistry under pressure, in about thirty seconds. Small errors in dose or grind show up immediately.</p>
+  <p>Milk does not hide a bad shot so much as change what you notice. Texture of the foam is a separate craft from the coffee underneath.</p>
+
+  <h2>Drinking it</h2>
+  <p>Cupping is the trade’s tasting method: coarse grind, hot water, a broken crust, then slurps. It is built for comparison, not comfort.</p>
+  <p>Flavour notes on a bag are suggestions, not ingredients. “Blueberry” means the taster was reminded of it, not that fruit was added.</p>
+  <p>Caffeine is not a roast colour. A lighter roast can hold slightly more per bean; a larger dark cup can still deliver more in total.</p>
+  <p>Decaf is coffee with most of the caffeine removed, usually with water, solvent, or carbon dioxide. Process choice changes the cup more than people expect.</p>
+  <p>Storage is simple: airtight, away from heat, light, and the fridge’s damp. The freezer is fine if the bag stays sealed until it thaws.</p>
+  <p>A daily cup is a habit as much as a drink. The point of all this detail is to make that habit taste like what you meant.</p>
+
+  <hr>
+  <p>Thirty short notes, from cherry to cup. The bar at the top stays pinned while you scroll.</p>
+</main>
+</body>
+</html>
