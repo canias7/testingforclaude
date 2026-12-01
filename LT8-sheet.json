@@ -1,0 +1,11 @@
+{
+  "title": "LT8 Sheet",
+  "table": [
+    ["Fruit", "Qty"],
+    ["Apple", 3],
+    ["Pear", 5],
+    ["Plum", 7]
+  ],
+  "cols": 4,
+  "rows": 12
+}
