@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LT1202 Notes</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1c1915;
+    --muted: #6e675c;
+    --line: #d9d1c3;
+    --card: #fffdf8;
+    --accent: #2f5d50;
+    --accent-ink: #f7f4ee;
+    --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161411;
+      --ink: #f3efe6;
+      --muted: #a89f91;
+      --line: #3a342c;
+      --card: #211e1a;
+      --accent: #7dbaa6;
+      --accent-ink: #12211c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.35rem;
+  }
+  main {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  button {
+    font: inherit;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .empty, .status { color: var(--muted); margin: 0; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+</head>
+<body>
+<header><h1>LT1202 Notes</h1></header>
+<main>
+  <form id="add">
+    <label class="visually-hidden" for="text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Note</label>
+    <input id="text" name="text" type="text" maxlength="500" placeholder="Add a note" required>
+    <button type="submit">Add</button>
+  </form>
+  <p class="status" id="status"></p>
+  <ul id="list"></ul>
+</main>
+<script>
+  const list = document.getElementById("list");
+  const status = document.getElementById("status");
+  const input = document.getElementById("text");
+
+  function showEmpty(message) {
+    list.replaceChildren();
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = message;
+    list.appendChild(p);
+  }
+
+  function render(docs) {
+    if (!docs.length) {
+      showEmpty("No notes yet. Type one above and press Add.");
+      return;
+    }
+    list.replaceChildren();
+    docs.sort((a, b) => (b.data.created || "").localeCompare(a.data.created || ""));
+    for (const doc of docs) {
+      const li = document.createElement("li");
+      li.textContent = doc.data.text || "";
+      list.appendChild(li);
+    }
+  }
+
+  async function load() {
+    if (!(window.claude && window.claude.db)) {
+      showEmpty("Notes appear here once this page is open in Coder.");
+      return;
+    }
+    try {
+      const docs = await window.claude.db.list("notes");
+      render(docs);
+    } catch (err) {
+      status.textContent = "Could not load notes. Reload the page.";
+    }
+  }
+
+  document.getElementById("add").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    if (!(window.claude && window.claude.db)) {
+      status.textContent = "Open this page in Coder to save notes.";
+      return;
+    }
+    status.textContent = "";
+    try {
+      await window.claude.db.set("notes", crypto.randomUUID(), {
+        text: text,
+        created: new Date().toISOString()
+      });
+      input.value = "";
+      await load();
+    } catch (err) {
+      status.textContent = "Could not save that note. Try again.";
+    }
+  });
+
+  load();
+</script>
+</body>
+</html>
